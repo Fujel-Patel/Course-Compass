@@ -1,0 +1,72 @@
+import { model, models, Schema, type InferSchemaType } from 'mongoose';
+
+const CourseSchema = new Schema(
+  {
+    uniqueId: { type: String, required: true, unique: true, index: true },
+    courseName: { type: String, required: true, index: true },
+    courseCode: { type: String, required: true },
+    universityCode: { type: String, required: true, index: true },
+    universityName: { type: String, required: true },
+    courseLevel: { type: String, required: true, index: true },
+    overviewDescription: { type: String, required: true },
+    summary: { type: String, required: true },
+    keywords: [{ type: String }],
+    prerequisites: [{ type: String }],
+    learningOutcomes: [{ type: String }],
+    assessmentMethods: [{ type: String }],
+    disciplineMajor: { type: String, required: true },
+    departmentSchool: { type: String, required: true },
+    durationMonths: { type: Number, required: true },
+    credits: { type: Number, required: true },
+    languageOfInstruction: { type: String, required: true },
+    attendanceType: { type: String, required: true },
+    firstYearTuitionFee: { type: Number, required: true, index: true },
+    totalTuitionFee: { type: Number, required: true },
+    tuitionFeeCurrency: { type: String, required: true },
+    applicationFeeAmount: { type: Number, required: true },
+    applicationFeeCurrency: { type: String, required: true },
+    applicationFeeWaived: { type: Boolean, required: true },
+    requiredApplicationMaterials: { type: String, required: true },
+    undergraduateDegreeRequirement: { type: String },
+    minimumIELTSScore: { type: Number },
+    minimumTOEFLScore: { type: Number },
+    minimumPTEScore: { type: Number },
+    minimumDuolingoScore: { type: Number },
+    minimumCambridgeEnglishScore: { type: String },
+    otherEnglishTestsAccepted: { type: String },
+    greRequired: { type: Boolean, required: true },
+    greScore: { type: String },
+    gmatRequired: { type: Boolean, required: true },
+    gmatScore: { type: String },
+    satRequired: { type: Boolean, required: true },
+    satScore: { type: String },
+    actRequired: { type: Boolean, required: true },
+    actScore: { type: String },
+    waiverOptions: { type: String },
+    partnerCourse: { type: Boolean, required: true },
+    ftRanking2024: { type: Number },
+    acceptanceRate: { type: Number },
+    domesticApplicationDeadline: { type: String, required: true },
+    internationalApplicationDeadline: { type: String, required: true },
+    admissionOpenYears: { type: String, required: true },
+    openForIntake: { type: String },
+    teachingMethodology: { type: String, required: true },
+    specialization: { type: String },
+    professorName: { type: String },
+    professorEmail: { type: String },
+    officeLocation: { type: String },
+    syllabusUrl: { type: String },
+    courseUrl: { type: String, required: true },
+    twelfthGradeRequirement: { type: String },
+  },
+  {
+    timestamps: true,
+    strict: false,
+  }
+);
+
+CourseSchema.index({ courseName: 'text', overviewDescription: 'text', keywords: 'text' });
+
+export type CourseDocument = InferSchemaType<typeof CourseSchema>;
+
+export const CourseModel = models.Course || model('Course', CourseSchema);
